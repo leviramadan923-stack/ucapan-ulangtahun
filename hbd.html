@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💗</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:
+    linear-gradient(rgba(255,182,193,0.6), rgba(255,182,193,0.6)),
+    url('bg.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter: blur(6px);
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* PASSCODE */
+#lock input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin-top:15px;
+  text-align:center;
+  font-size:16px;
+}
+
+#lock button{
+  margin-top:15px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4f8b;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#lock button:hover{
+  background:#ff2f75;
+}
+
+/* CONTENT */
+#content{
+  display:none;
+}
+
+h1{
+  font-size:24px;
+  margin-bottom:5px;
+}
+
+#nama{
+  font-size:30px;
+  font-weight:bold;
+  margin-bottom:15px;
+  text-shadow:
+    0 0 5px #ff4f8b,
+    0 0 10px #ff4f8b,
+    0 0 20px #ff4f8b;
+}
+
+p{
+  font-size:15px;
+  line-height:1.6;
+}
+
+/* TEKS AKHIR */
+#akhir{
+  margin-top:25px;
+  font-size:16px;
+  font-style:italic;
+  opacity:0;
+  transition: opacity 2s ease;
+  white-space:pre-line;
+  text-shadow:0 0 10px rgba(255,79,139,0.8);
+}
+
+/* LOVE FALL */
+.heart{
+  position:fixed;
+  color:#ff4f8b;
+  font-size:20px;
+  animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh);}
+  100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSCODE -->
+<div class="container" id="lock">
+  <h2>🔒 Masukkan Passcode</h2>
+  <input type="password" id="pass" placeholder="hint: tanggal jadian 💕">
+  <button onclick="unlock()">Buka 💗</button>
+  <p id="error" style="margin-top:10px;color:#ffdede;"></p>
+</div>
+
+<!-- CONTENT -->
+<div class="container" id="content">
+  <h1>🎉 Selamat Ulang Tahun</h1>
+  <div id="nama"></div>
+
+  <p>
+    Hari ini bukan hari biasa.  
+    Hari ini adalah hari di mana seseorang yang paling aku syukuri lahir ke dunia.  
+    Terima kasih sudah hadir, bertahan, dan selalu jadi alasan aku mau terus maju.  
+    <br><br>
+    Aku harap kamu selalu sehat, bahagia, dan dikelilingi hal-hal baik.  
+    Aku bangga punya kamu 💕
+  </p>
+
+  <p id="akhir"></p>
+
+  <audio id="music" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const PASSWORD = "15092025";          // 🔑 GANTI PASSCODE
+const namaPacar = "Enggah dewantari 💗";     // 💖 GANTI NAMA PACAR
+const teksAkhir = "dan kalau suatu hari aku harus memilih lagi...\nkamulah mauku 💗";
+
+let index = 0;
+
+function unlock(){
+  const input = document.getElementById("pass").value;
+  if(input === PASSWORD){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("content").style.display="block";
+    document.getElementById("music").play();
+    loveRain();
+    ketikNama();
+    setTimeout(tampilAkhir, 6000);
+  } else {
+    document.getElementById("error").innerText="Passcode salah 😢";
+  }
+}
+
+function ketikNama(){
+  if(index < namaPacar.length){
+    document.getElementById("nama").innerHTML += namaPacar.charAt(index);
+    index++;
+    setTimeout(ketikNama, 120);
+  }
+}
+
+function tampilAkhir(){
+  const el = document.getElementById("akhir");
+  el.innerText = teksAkhir;
+  el.style.opacity = 1;
+}
+
+function loveRain(){
+  setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  },300);
+}
+</script>
+
+</body>
+</html>
